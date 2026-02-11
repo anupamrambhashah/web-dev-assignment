@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+
+    
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #6fd1d3;
+  padding: 20px;
+}
+
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #000;
+}
+
+
+#container-A {
+  display: flex;
+  gap: 20px;
+  background: #4fc3c7;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+
+#container-A > div:first-child {
+  background: #fff;
+  padding: 15px;
+  width: 35%;
+  border-radius: 10px;
+}
+
+#container-A h3 {
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+textarea {
+  resize: none;
+  height: 60px;
+}
+
+button[type="submit"] {
+  margin-top: 12px;
+  width: 100%;
+  padding: 8px;
+  background: #3f51b5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+#container-B {
+  background: #fff;
+  padding: 15px;
+  width: 65%;
+  border-radius: 10px;
+}
+
+#container-B > div {
+  margin-bottom: 10px;
+}
+
+#clear-btn,
+#add-sample-btn {
+  padding: 6px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #5c6bc0;
+  color: white;
+  font-size: 13px;
+}
+
+
+#event-container {
+  margin-top: 10px;
+}
+
+.event-card {
+  background: #e8edff;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.event-card h4 {
+  margin-bottom: 5px;
+}
+
+.event-card span {
+  font-size: 13px;
+  color: #333;
+}
+
+.event-card p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+
+.delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #ff5252;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#dom-demo {
+  margin-top: 20px;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+#dom-demo h3 {
+  margin-bottom: 8px;
+  color: #3f51b5;
+}
+
+#key-output {
+  background: #f1f3ff;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    <h1>Smart Event Dashboard</h1>
+    <div>
+        <div id = "container-A">
+            <h3>Add New Event</h3>
+            <form action="">
+                <label for="Event Title">Event Title :</label>
+                <input type="text" name="" id="eventTitle">
+                <label for="Event Date">Event Date :</label>
+                <input type="date" name="" id="eventDate">
+                <label for="eventCategory">category:</label>
+                <select name="" id="eventCategory">
+                    <option value ="conferences">conferences</option>
+                    <option value ="webiner">webiner</option>
+                    <option value ="meetup">meetup</option>
+                    <option value ="workshop">workshop</option>
+                    <option value ="social">social</option>
+                    </select>
+                    <label for="eventDescription">Description :</label>
+                    <textarea name="" id="eventDescription"></textarea>
+                    <button type="submit">Add Event</button>
+
+            </form>
+
+
+            <div>
+                <div id="container-B">
+                    <h3>My Event</h3>
+                    <div>
+                        <button id="clear-btn">Clear All events</button>
+                        <button id="add-sample-btn">Add Sample Events</button>
+                    </div>
+                    <div id="event-container">
+                        <h4>No Events Yet</h4>
+                    </div>
+            </div>
+    </div>
+    <div id="dom-demo">
+  <h3>DOM Manipulation Demo</h3>
+  <p id="key-output">You Pressed: </p>
+</div>
+    <script>
+  let form = document.querySelector("form");
+  let eventTitle = document.querySelector("#eventTitle");
+  let eventDate = document.querySelector("#eventDate");
+  let eventCategory = document.querySelector("#eventCategory");
+  let eventDescription = document.querySelector("#eventDescription");
+
+  let eventContainer = document.querySelector("#event-container");
+  let clearBtn = document.querySelector("#clear-btn");
+  let sampleBtn = document.querySelector("#add-sample-btn");
+
+  form.addEventListener("submit", addEventfunction);
+
+  function addEventfunction(event) {
+    event.preventDefault();
+
+    
+    if (eventContainer.querySelector("h4")) {
+      eventContainer.innerHTML = "";
+    }
+
+    let card = document.createElement("div");
+    card.classList.add("event-card");
+
+    card.innerHTML = `
+      <button class="delete-btn">X</button>
+      <h4>${eventTitle.value}</h4>
+      <span>${eventDate.value}</span><br>
+      <span>${eventCategory.value}</span>
+      <p>${eventDescription.value}</p>
+    `;
+
+    
+    card.querySelector(".delete-btn").addEventListener("click", function () {
+      card.remove();
+      if (eventContainer.children.length === 0) {
+        eventContainer.innerHTML = "<h4>No Events Yet</h4>";
+      }
+    });
+
+    eventContainer.appendChild(card);
+    form.reset();
+  }
+
+  
+  clearBtn.addEventListener("click", function () {
+    eventContainer.innerHTML = "<h4>No Events Yet</h4>";
+  });
+
+  
+  sampleBtn.addEventListener("click", function () {
+    eventContainer.innerHTML = "";
+
+    let sampleEvents = [
+      {
+        title: "Web Development Conference",
+        date: "2026-02-15",
+        category: "conference",
+        desc: "Annual conference on modern web technologies."
+      },
+      {
+        title: "JavaScript Workshop",
+        date: "2026-02-20",
+        category: "workshop",
+        desc: "Hands-on JavaScript learning session."
+      }
+    ];
+
+    sampleEvents.forEach(function (e) {
+      let card = document.createElement("div");
+      card.classList.add("event-card");
+
+      card.innerHTML = `
+        <button class="delete-btn">X</button>
+        <h4>${e.title}</h4>
+        <span>${e.date}</span><br>
+        <span>${e.category}</span>
+        <p>${e.desc}</p>
+      `;
+
+      card.querySelector(".delete-btn").addEventListener("click", function () {
+        card.remove();
+      });
+
+      eventContainer.appendChild(card);
+    });
+  });
+  let keyOutput = document.querySelector("#key-output");
+
+document.addEventListener("keydown", function (event) {
+  keyOutput.textContent = "You Pressed: " + event.key;
+});
+  
+  
+
+</script>
+</body>
+</html>
